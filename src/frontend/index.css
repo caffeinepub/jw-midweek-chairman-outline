@@ -1,0 +1,220 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Self-hosted fonts ────────────────────────────────────────────────────── */
+@font-face {
+  font-family: 'Bricolage Grotesque';
+  src: url('/assets/fonts/BricolageGrotesque[opsz,wdth,wght].woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Outfit';
+  src: url('/assets/fonts/Outfit[wght].woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: 'Geist Mono';
+  src: url('/assets/fonts/GeistMono[wght].woff2') format('woff2');
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
+@layer base {
+  :root {
+    --radius: 0.625rem;
+
+    /* ── Light mode — crisp white with navy-blue identity ── */
+    --background:      0.975 0.006 255;
+    --foreground:      0.175 0.030 255;
+
+    --card:            1.000 0.000 0;
+    --card-foreground: 0.175 0.030 255;
+
+    --popover:         1.000 0.000 0;
+    --popover-foreground: 0.175 0.030 255;
+
+    /* Deep teal-navy primary */
+    --primary:         0.230 0.065 260;
+    --primary-foreground: 0.980 0.004 255;
+
+    --secondary:       0.940 0.012 255;
+    --secondary-foreground: 0.260 0.040 255;
+
+    --muted:           0.945 0.010 255;
+    --muted-foreground: 0.520 0.020 255;
+
+    /* Warm amber accent */
+    --accent:          0.730 0.135 72;
+    --accent-foreground: 0.140 0.040 255;
+
+    --destructive:     0.580 0.220 25;
+    --destructive-foreground: 0.980 0.000 0;
+
+    --border:          0.880 0.018 255;
+    --input:           0.900 0.014 255;
+    --ring:            0.420 0.090 260;
+
+    /* ── Section colors ── */
+    --section-treasures:  0.72 0.13 72;   /* amber/gold */
+    --section-apply:      0.55 0.17 200;  /* sky blue */
+    --section-living:     0.56 0.17 155;  /* emerald green */
+    --section-other:      0.50 0.04 255;  /* muted gray */
+
+    /* ── Timer ── */
+    --timer-idle:         0.480 0.024 255;
+    --timer-running:      0.580 0.195 155;  /* green */
+    --timer-warning:      0.700 0.165 72;   /* amber */
+    --timer-over:         0.560 0.220 25;   /* red */
+
+    /* ── Active part highlight ── */
+    --active-part-bg:     0.945 0.035 255;
+    --active-part-border: 0.420 0.090 260;
+
+    /* ── Charts ── */
+    --chart-1: 0.646 0.222 41.116;
+    --chart-2: 0.600 0.118 184.704;
+    --chart-3: 0.398 0.070 227.392;
+    --chart-4: 0.828 0.189 84.429;
+    --chart-5: 0.769 0.188 70.080;
+
+    /* ── Sidebar ── */
+    --sidebar:                    0.230 0.065 260;
+    --sidebar-foreground:         0.920 0.010 80;
+    --sidebar-primary:            0.730 0.135 72;
+    --sidebar-primary-foreground: 0.150 0.040 255;
+    --sidebar-accent:             0.300 0.070 260;
+    --sidebar-accent-foreground:  0.920 0.010 80;
+    --sidebar-border:             0.310 0.060 260;
+    --sidebar-ring:               0.730 0.135 72;
+  }
+
+  .dark {
+    --background:      0.135 0.025 258;
+    --foreground:      0.920 0.010 80;
+
+    --card:            0.175 0.030 258;
+    --card-foreground: 0.920 0.010 80;
+
+    --popover:         0.195 0.035 258;
+    --popover-foreground: 0.920 0.010 80;
+
+    --primary:         0.730 0.135 72;
+    --primary-foreground: 0.140 0.040 255;
+
+    --secondary:       0.235 0.040 258;
+    --secondary-foreground: 0.860 0.012 80;
+
+    --muted:           0.215 0.034 258;
+    --muted-foreground: 0.620 0.016 258;
+
+    --accent:          0.730 0.135 72;
+    --accent-foreground: 0.125 0.030 258;
+
+    --destructive:     0.640 0.220 25;
+    --destructive-foreground: 0.980 0.000 0;
+
+    --border:          0.275 0.040 258;
+    --input:           0.255 0.038 258;
+    --ring:            0.730 0.135 72;
+
+    --section-treasures:  0.78 0.14 72;
+    --section-apply:      0.62 0.18 200;
+    --section-living:     0.63 0.19 155;
+    --section-other:      0.60 0.04 255;
+
+    --timer-idle:         0.550 0.020 258;
+    --timer-running:      0.720 0.200 155;
+    --timer-warning:      0.820 0.180 72;
+    --timer-over:         0.650 0.240 25;
+
+    --active-part-bg:     0.200 0.055 260;
+    --active-part-border: 0.730 0.135 72;
+
+    --chart-1: 0.488 0.243 264.376;
+    --chart-2: 0.696 0.170 162.480;
+    --chart-3: 0.769 0.188 70.080;
+    --chart-4: 0.627 0.265 303.900;
+    --chart-5: 0.645 0.246 16.439;
+
+    --sidebar:                    0.160 0.028 258;
+    --sidebar-foreground:         0.920 0.010 80;
+    --sidebar-primary:            0.730 0.135 72;
+    --sidebar-primary-foreground: 0.125 0.030 258;
+    --sidebar-accent:             0.215 0.038 258;
+    --sidebar-accent-foreground:  0.920 0.010 80;
+    --sidebar-border:             0.255 0.038 258;
+    --sidebar-ring:               0.730 0.135 72;
+  }
+
+  * {
+    @apply border-border;
+  }
+
+  body {
+    @apply bg-background text-foreground;
+    font-family: 'Outfit', system-ui, sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Bricolage Grotesque', system-ui, sans-serif;
+  }
+}
+
+@layer utilities {
+  /* Timer states */
+  .timer-idle    { color: oklch(var(--timer-idle)); }
+  .timer-running { color: oklch(var(--timer-running)); }
+  .timer-warning { color: oklch(var(--timer-warning)); }
+  .timer-over    { color: oklch(var(--timer-over)); }
+
+  /* Section badges */
+  .section-badge-treasures {
+    background: oklch(var(--section-treasures) / 0.13);
+    color:      oklch(var(--section-treasures));
+    border:     1px solid oklch(var(--section-treasures) / 0.25);
+  }
+  .section-badge-apply {
+    background: oklch(var(--section-apply) / 0.13);
+    color:      oklch(var(--section-apply));
+    border:     1px solid oklch(var(--section-apply) / 0.25);
+  }
+  .section-badge-living {
+    background: oklch(var(--section-living) / 0.13);
+    color:      oklch(var(--section-living));
+    border:     1px solid oklch(var(--section-living) / 0.25);
+  }
+  .section-badge-other {
+    background: oklch(var(--section-other) / 0.10);
+    color:      oklch(var(--section-other));
+    border:     1px solid oklch(var(--section-other) / 0.20);
+  }
+
+  /* Section left-border accent */
+  .section-accent-treasures { border-left-color: oklch(var(--section-treasures)); }
+  .section-accent-apply     { border-left-color: oklch(var(--section-apply)); }
+  .section-accent-living    { border-left-color: oklch(var(--section-living)); }
+  .section-accent-other     { border-left-color: oklch(var(--section-other)); }
+
+  /* Active part highlight */
+  .active-part {
+    background:   oklch(var(--active-part-bg));
+    border-color: oklch(var(--active-part-border));
+    box-shadow:   0 0 0 2px oklch(var(--active-part-border) / 0.25);
+  }
+
+  /* Monospace timer font */
+  .font-timer {
+    font-family: 'Geist Mono', monospace;
+    font-variant-numeric: tabular-nums;
+  }
+}
